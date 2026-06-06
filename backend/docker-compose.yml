@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: linguaflow-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MICROSOFT_TRANSLATOR_KEY=${MICROSOFT_TRANSLATOR_KEY}
+      - MICROSOFT_TRANSLATOR_REGION=${MICROSOFT_TRANSLATOR_REGION}
+      - GOOGLE_TRANSLATE_API_KEY=${GOOGLE_TRANSLATE_API_KEY}
+      - FIREBASE_SERVICE_ACCOUNT_JSON=${FIREBASE_SERVICE_ACCOUNT_JSON}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS}
+      - RATE_LIMIT_MAX=${RATE_LIMIT_MAX:-100}
+      - TRANSLATE_RATE_LIMIT_MAX=${TRANSLATE_RATE_LIMIT_MAX:-30}
+    volumes:
+      - ./logs:/usr/src/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  logs:

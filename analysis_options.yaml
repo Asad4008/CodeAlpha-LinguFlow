@@ -1,0 +1,29 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Style
+    prefer_single_quotes: true
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    avoid_print: true
+    use_super_parameters: true
+    require_trailing_commas: false
+
+    # Safety
+    avoid_dynamic_calls: false
+    always_declare_return_types: true
+
+    # Organization
+    directives_ordering: true
+    sort_pub_dependencies: false
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/firebase_options.dart"
+  errors:
+    deprecated_member_use: ignore
+  plugins:
+    - custom_lint
